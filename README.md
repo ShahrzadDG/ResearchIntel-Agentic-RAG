@@ -4,7 +4,7 @@ Python | LangChain | ReAct | OpenAI | FAISS | Pydantic | Agentic AI
 
 Project status: Functional prototype — Under active development
 
-1. Project Overview
+--------------------------------------------------------------------------
 
 ResearchIntel is an independent AI engineering project designed to 
 automate scientific literature discovery, evidence extraction, and 
