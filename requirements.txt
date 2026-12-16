@@ -1,0 +1,10 @@
+langchain-classic>=1,<2
+langchain-core>=1,<2
+langchain-community>=0.4,<1
+langchain-text-splitters>=1,<2
+langchain-openai>=1,<2
+faiss-cpu==1.10.0
+pypdf>=6,<8
+arxiv>=2.2,<3
+python-dotenv>=1,<2
+pydantic>=2.12,<3
