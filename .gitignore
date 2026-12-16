@@ -1,0 +1,36 @@
+# API keys and secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.Rvenv/
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# macOS files
+.DS_Store
+__MACOSX/
+
+# Editor temporary files
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Downloaded papers
+data/papers/
+
+# Generated results
+results/*.json
+
+# Experiment tracking
+mlruns/
+mlartifacts/
