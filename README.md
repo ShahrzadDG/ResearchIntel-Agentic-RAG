@@ -67,3 +67,87 @@ The agent has access to four research tools:
 | `retrieve_evidence` | Retrieve relevant document passages |
 | `extract_information` | Extract structured scientific findings |
 
+The agent can perform multi-step research workflows rather than relying exclusively on a fixed retrieval-generation sequence.
+
+The document processing pipeline includes:
+
+- Automated PDF downloading and local caching.
+
+- Recursive text chunking with a chunk size of 900 characters and an overlap of 150 characters.
+
+- Dense vector representation using OpenAI embeddings.
+
+- Independent FAISS indexes for individual publications.
+
+- Semantic retrieval across individual or multiple indexed publications.
+
+- Metadata preservation for source traceability.
+
+Dedicated LLM chains are implemented using LangChain Expression Language (LCEL), prompt templates, JSON output parsing, and Pydantic validation.
+
+The extraction pipeline targets:
+
+- Model architectures and methodologies.
+
+- Training datasets and sample sizes.
+
+- Evaluation metrics and reported results.
+
+- Scientific limitations.
+
+- Missing or insufficiently supported information.
+
+Extracted findings include the reported value, source identifier, supporting evidence quote, and verification status.
+
+To improve transparency, each document chunk is associated with a unique source identifier containing the publication ID, page number, and chunk index.
+
+The system implements:
+
+- Source-ID existence checks.
+
+- Pydantic-based output schema validation.
+
+- Supporting quotation checks against retrieved document text.
+
+- Verification flags for potentially unsupported or ambiguous findings.
+
+- Explicit reporting of missing evidence.
+
+These mechanisms improve traceability but do not yet constitute complete factual or semantic verification.
+
+The system maintains session-level memory containing:
+
+- Recent conversation history.
+
+- Discovered scientific publications.
+
+- Indexed documents.
+
+- Previously retrieved evidence.
+
+This enables follow-up questions and incremental literature analysis without rebuilding the entire knowledge base for every interaction.
+
+Research outputs are saved as JSON files containing:
+
+- Research question and timestamp.
+
+- Generated comparative report.
+
+- Citation-ID validation results.
+
+- Executed research tools.
+
+- Structured scientific findings.
+
+- Evidence verification flags.
+
+These outputs provide a foundation for downstream analysis, debugging, and evaluation.
+
+An initial evaluation pipeline has been implemented to compare three LLM-based architectures:
+
+| Approach | Description |
+| --- | --- |
+| Standalone LLM | Direct LLM generation without document retrieval |
+| Conventional RAG | Semantic retrieval followed by evidence-based generation |
+| Agentic RAG | Dynamic tool orchestration, retrieval, and structured extraction |
+
